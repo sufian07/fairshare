@@ -1,0 +1,7 @@
+/vendor
+.env
+.phpunit.result.cache
+/.phpunit.cache
+/storage/*.key
+.DS_Store
+.idea
