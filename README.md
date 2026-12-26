@@ -4,6 +4,8 @@ Offers repair requests to technicians in fair turns. If someone says no, or does
 
 Built with Laravel 13, Livewire 4, PostgreSQL and PHP 8.5.
 
+**Live demo:** [fairshare-ut9l.onrender.com](https://fairshare-ut9l.onrender.com/). Press **Send 20 requests at once**, then answer for the technicians. No sign-in needed. It runs on Render's free plan, so the first visit after a quiet spell takes about a minute, and the data resets whenever it restarts.
+
 ![A tool board for each technician. Black shapes are free places, loose tools are offers, tools in place are accepted jobs](docs/board.jpg)
 
 *Each technician has one painted shape per place in their day. A loose tool is an offer that waits for an answer. A tool in its place is an accepted job.*
