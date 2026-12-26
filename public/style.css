@@ -1,0 +1,113 @@
+@font-face { font-family: Allerta; src: url(fonts/allerta.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Allerta Stencil"; src: url(fonts/allerta-stencil.woff2) format("woff2"); font-display: swap; }
+
+:root {
+    color-scheme: light dark;
+    --wall: light-dark(#d5dadc, #1d2022);
+    --ink: light-dark(#16181a, #eceff0);
+    --paint: light-dark(#f47a20, #e06a12);
+    --on-paint: #16181a;
+    --shape: #16181a;
+    --steel: #dfe6e9;
+    --grip: #f8f9f7;
+    --alarm: light-dark(#a11212, #ff9d8f);
+    --button: light-dark(#16181a, #f47a20);
+    --button-hover: light-dark(#3a4044, #ff9a50);
+    --on-button: light-dark(#fff, #16181a);
+    --focus: light-dark(#0b4fc4, #8fbcff);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--wall); color: var(--ink); font: 1.0625rem/1.5 Allerta, "Trebuchet MS", sans-serif; font-synthesis: none; }
+main, .top { max-width: 82rem; margin: auto; padding: 0 clamp(1rem, 4vw, 3rem); }
+main { padding-block: 1.5rem 4rem; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; font-weight: 400; }
+ul, ol { list-style: none; }
+h1 { font: 400 clamp(2.25rem, 6vw, 4rem)/1.05 "Allerta Stencil", Allerta, sans-serif; text-wrap: balance; overflow-wrap: anywhere; }
+h2 { font: 400 1.75rem/1.2 "Allerta Stencil", Allerta, sans-serif; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.drawings { position: absolute; }
+
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 2rem; padding-block: 1.25rem; }
+.top nav { display: flex; align-items: baseline; gap: 1.5rem; }
+.name { font: 1.5rem "Allerta Stencil", Allerta, sans-serif; text-decoration: none; }
+.heading > div { flex: 1 1 24rem; }
+.heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 3rem; margin-bottom: 2rem; }
+.summary { margin-top: .5rem; font-size: 1.1875rem; }
+.days { display: flex; gap: 1.5rem; }
+
+/* The names are embossed on black tape, as on real tool boards. */
+.tape { display: inline-block; max-width: 100%; padding: .3em .7em .25em; background: #16181a; color: #fff; font: 1.125rem/1.2 Allerta, sans-serif; letter-spacing: .06em; overflow-wrap: anywhere; }
+
+.wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr)); gap: 1rem; }
+.panel:not(.empty) { --button: #16181a; --button-hover: #3a4044; --on-button: #fff; --focus: #0b2f7a; }
+.panel { display: flex; flex-direction: column; align-items: start; padding: 1.25rem; background: var(--paint); color: var(--on-paint); }
+.covers { margin-top: .75rem; line-height: 1.35; }
+.count { margin-top: auto; padding-top: 1rem; }
+.hooks { display: flex; flex-wrap: wrap; gap: 1rem .5rem; margin-top: 1.25rem; }
+.hook { width: 3.5rem; text-align: center; }
+.hook a { display: block; }
+.tool { display: block; width: 2.75rem; height: 6.5rem; margin: auto; overflow: visible; }
+.shape { fill: var(--shape); }
+.steel { fill: var(--steel); }
+.grip { fill: var(--grip); }
+.bristle { fill: #b9a077; }
+.steel, .grip, .bristle { stroke: #16181a; stroke-width: 1.5; stroke-linejoin: round; }
+.line { fill: none; stroke: #16181a; stroke-width: 1.5; stroke-linecap: round; }
+.real { transform-box: view-box; transform-origin: 50% 6%; transition: rotate .5s cubic-bezier(.3, 1.6, .6, 1); }
+.offered .real { rotate: 14deg; }
+.number { display: block; margin-top: .35rem; }
+.hook progress { display: block; width: 100%; height: .5rem; margin-top: .25rem; appearance: none; border: 0; background: rgb(22 24 26 / .25); }
+.hook progress::-webkit-progress-bar { background: rgb(22 24 26 / .25); }
+.hook progress::-webkit-progress-value { background: #16181a; }
+.hook progress::-moz-progress-bar { background: #16181a; }
+.hook .answer { padding-block: .3rem; font-size: .9375rem; }
+.left { display: block; font-size: .9375rem; }
+
+.bench { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 2.5rem clamp(2rem, 5vw, 5rem); margin-top: 3rem; }
+.bench > section > :nth-child(2) { margin-top: 1rem; }
+.jobs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1.5rem 2rem; }
+.jobs li { display: flex; gap: 1rem; }
+.jobs a { display: inline-block; padding-block: .1rem; }
+.jobs .tool { flex: none; width: 1.75rem; height: 4.2rem; margin: 0; }
+.legend { margin-top: 3.5rem; }
+.legend ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem 2.5rem; margin-top: 1rem; }
+.legend li { display: flex; align-items: center; gap: 1.25rem; }
+.legend .tool { flex: none; width: 1.75rem; height: 4.2rem; margin: 0; }
+.legend .shape { fill: light-dark(#16181a, #6c7479); }
+
+label { display: block; margin: .9rem 0 .25rem; }
+input:not([type=checkbox]), select { width: 100%; min-height: 2.75rem; padding: .4rem .7rem; border: 2px solid #16181a; border-radius: 0; background: #fff; color: #16181a; font: inherit; }
+input[type=checkbox] { width: 1.2rem; height: 1.2rem; margin: 0 .5rem 0 0; accent-color: #16181a; vertical-align: -.15em; }
+fieldset { margin: 1rem 0 0; padding: 0; border: 0; }
+fieldset label { margin: .3rem 0; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+button { min-height: 2.75rem; margin-top: 1rem; padding: .5rem 1.1rem; border: 2px solid #16181a; border-radius: 0; background: var(--button); color: var(--on-button); font: inherit; cursor: pointer; }
+button:hover { background: var(--button-hover); }
+button.second { background: #fff; color: #16181a; }
+button.second:hover { background: #dfe6e9; }
+button.plain { min-height: 0; margin: 0; padding: 0; border: 0; background: none; color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+.demo { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: 1rem; }
+.demo button { margin: 0; }
+.said:not(:empty) { margin-top: 1rem; }
+.error { margin-top: .4rem; color: var(--alarm); }
+.panel .error { color: inherit; }
+.narrow { max-width: 24rem; margin-top: 1rem; }
+.people { margin-top: 1.5rem; }
+.people form { width: 100%; }
+.people .empty { background: none; border: 3px dashed var(--ink); color: var(--ink); }
+
+.request { display: flex; gap: clamp(1rem, 4vw, 3rem); margin: 2rem 0; }
+.request > .tool { flex: none; width: clamp(3.25rem, 11vw, 7rem); height: auto; margin: 0; align-self: start; }
+.request p { margin-top: .75rem; }
+.what { font-size: 1.375rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-bottom: 1rem; }
+.history { margin-top: 1rem; max-width: 46rem; }
+.history li { padding: 1.25rem 0; border-top: 3px solid var(--ink); }
+.history p, .history dl { margin-top: .5rem; }
+.history dl div { display: grid; grid-template-columns: 9rem 1fr; }
+
+@media (max-width: 48rem) { .bench { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .real { transition: none; } }
+@media (forced-colors: active) { .panel { border: 1px solid; } .shape { fill: GrayText; } }

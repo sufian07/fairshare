@@ -6,6 +6,7 @@ use App\Enums\OfferStatus;
 use App\Enums\RequestStatus;
 use App\Models\Offer;
 use App\Models\RepairRequest;
+use App\Models\User;
 use Tests\Support\Race;
 
 // Real processes and real commits, so nothing here runs inside a test transaction.
@@ -13,7 +14,7 @@ beforeEach(function () {
     static $migrated = false;
     $migrated || $this->artisan('migrate:fresh');
     $migrated = true;
-    DB::statement('TRUNCATE technicians, coverages, repair_requests, offers, day_loads, jobs, failed_jobs RESTART IDENTITY');
+    DB::statement('TRUNCATE technicians, coverages, repair_requests, offers, day_loads, jobs, failed_jobs, users, idempotency_keys RESTART IDENTITY CASCADE');
 });
 
 function openRequests(int $count): void
@@ -132,4 +133,12 @@ it('cancels cleanly while someone says yes', function () {
         expectEverythingToAddUp();
     }
     expect(app(OfferDesk::class)->accept(1))->toBeFalse();
+});
+
+it('saves one request when a program sends the same one several times at once', function () {
+    $user = User::query()->create(['email' => 'office@example.test', 'password' => 'for tests only']);
+
+    expect(array_unique(Race::run(array_fill(0, 6, ['open-once', $user->id]))))->toBe(['1'])
+        ->and(RepairRequest::query()->count())->toBe(1)
+        ->and(waitingJobs())->toBe(['AssignRequest']);
 });

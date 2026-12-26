@@ -58,11 +58,11 @@ function expectEverythingToAddUp(): void
     }
 }
 
-/** Runs the waiting jobs here, and fails if the worker does. */
+/** Runs the waiting jobs here, and fails if the first one is still there afterwards. */
 function work(bool $onlyOne = false): void
 {
-    $before = DB::table('jobs')->where('available_at', '<=', now()->timestamp)->count();
-    expect($before)->toBeGreaterThan(0)
+    $first = DB::table('jobs')->where('available_at', '<=', now()->timestamp)->min('id');
+    expect($first)->not->toBeNull()
         ->and(Artisan::call('queue:work', $onlyOne ? ['--once' => true] : ['--stop-when-empty' => true]))->toBe(0)
-        ->and(DB::table('jobs')->where('available_at', '<=', now()->timestamp)->count())->toBeLessThan($before);
+        ->and(DB::table('jobs')->where('id', $first)->exists())->toBeFalse();
 }

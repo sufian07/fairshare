@@ -2,9 +2,13 @@
 
 Offers repair requests to technicians in fair turns. If someone says no, or does not answer in time, the next person is asked. When nobody is left, the office is told.
 
-Built with Laravel 13, PostgreSQL and PHP 8.5.
+Built with Laravel 13, Livewire 4, PostgreSQL and PHP 8.5.
 
-> A learning project with made-up people and repairs. The core works; the board and the API are still to come.
+![A tool board for each technician. Black shapes are free places, loose tools are offers, tools in place are accepted jobs](docs/board.jpg)
+
+*Each technician has one painted shape per place in their day. A loose tool is an offer that waits for an answer. A tool in its place is an accepted job.*
+
+> A learning project with made-up people and repairs.
 
 ## The interesting part
 
@@ -50,7 +54,31 @@ docker compose run --rm app php artisan migrate --seed
 docker compose --profile worker up
 ```
 
+Open <http://127.0.0.1:8098>. To sign in, make yourself a password:
+
+```sh
+docker compose exec app php artisan fairshare:manager you@example.test
+```
+
+Or put `FAIRSHARE_DEMO=true` in `.env` before starting. Then everyone can look around without signing in, send 20 requests at once and answer for the technicians. Never do that with real data.
+
 Nothing is really sent. The messages, with the links to answer, appear in the worker's output.
+
+## API
+
+```sh
+docker compose exec app php artisan fairshare:manager you@example.test --token=my-script
+
+curl http://127.0.0.1:8098/api/requests -H "Authorization: Bearer $TOKEN" -H "Accept: application/json" \
+  -H "Idempotency-Key: 7f3a" -d area=north -d skill=plumbing -d details="The tap drips" -d day=2027-01-15
+```
+
+| | |
+|---|---|
+| `POST /api/requests` | Add a request. With an `Idempotency-Key`, sending it again gives the same request back |
+| `GET /api/requests` | List them, newest first. Filter with `status` and `day` |
+| `GET /api/requests/{id}` | One request, with who was asked and why |
+| `POST /api/requests/{id}/cancel` | Cancel it and free the technician's place |
 
 ## Tests
 
@@ -64,4 +92,7 @@ The [races](tests/Concurrency/RaceTest.php) start real PHP processes that wait b
 
 - Someone with a rare skill can still get more work than others.
 - All servers that run it need the same time.
+- All times are UTC.
 - Left out on purpose: distances, working hours, payments and real messages.
+
+The lettering is [Allerta](public/fonts/LICENSE.txt), under the SIL Open Font License.

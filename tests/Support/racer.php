@@ -4,6 +4,8 @@
 
 use App\Assignment\Assigner;
 use App\Assignment\OfferDesk;
+use App\Assignment\Office;
+use App\Models\User;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Support\Facades\DB;
@@ -33,6 +35,7 @@ echo json_encode(match ($action) {
     'accept' => $desk->accept((int) $id),
     'decline' => $desk->decline((int) $id),
     'expire' => $desk->expire((int) $id),
+    'open-once' => $app->make(Office::class)->openOnce(User::query()->findOrFail($id), 'same', ['area' => 'north', 'skill' => 'plumbing', 'details' => 'Tap', 'day' => '2026-12-31'])->id,
     'cancel' => $desk->cancelRequest((int) $id),
     'assign' => $assigner->assign((int) $id)?->technician_id,
     'work', 'die-half-way' => (function () use ($app) {

@@ -23,6 +23,7 @@
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="CACHE_STORE" value="array"/>
         <env name="DB_DATABASE" value="fairshare_test"/>
+        <env name="FAIRSHARE_DEMO" value="false"/>
         <env name="LOG_CHANNEL" value="null"/>
         <env name="MAIL_MAILER" value="array"/>
         <env name="OFFER_MINUTES" value="30"/>

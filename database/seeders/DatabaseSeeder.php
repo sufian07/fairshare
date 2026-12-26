@@ -12,10 +12,14 @@ class DatabaseSeeder extends Seeder
     public function run(Office $office): void
     {
         foreach ([
-            ['Ada', 3, ['north' => ['plumbing', 'electrics']]],
-            ['Bram', 2, ['north' => ['plumbing'], 'south' => ['plumbing']]],
-            ['Carla', 4, ['south' => ['plumbing', 'painting']]],
-            ['Dewi', 2, ['north' => ['electrics'], 'south' => ['electrics']]],
+            ['Ada', 4, ['north' => ['plumbing', 'electrics']]],
+            ['Bram', 3, ['north' => ['plumbing'], 'south' => ['plumbing']]],
+            ['Carla', 5, ['south' => ['plumbing', 'painting']]],
+            ['Dewi', 3, ['north' => ['electrics'], 'south' => ['electrics']]],
+            ['Emeka', 4, ['north' => ['painting', 'plumbing']]],
+            ['Freya', 3, ['south' => ['electrics']]],
+            ['Goran', 4, ['north' => ['painting'], 'south' => ['painting']]],
+            ['Hana', 2, ['north' => ['plumbing', 'electrics', 'painting']]],
         ] as [$name, $limit, $areas]) {
             $technician = Technician::query()->create([
                 'name' => $name, 'email' => strtolower($name).'@example.test', 'daily_limit' => $limit,
@@ -27,7 +31,7 @@ class DatabaseSeeder extends Seeder
             }
         }
 
-        $day = today()->addDay()->toDateString();
+        $day = today()->toDateString();
         foreach ([
             ['north', 'plumbing', 'The kitchen tap drips'],
             ['north', 'plumbing', 'No hot water in the shower'],
