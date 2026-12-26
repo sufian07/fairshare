@@ -1,0 +1,22 @@
+# Render blueprint for the public demo. The free plan has no disk that lasts, so every
+# restart begins again with the same made-up people and requests. See the README.
+services:
+  - type: web
+    name: fairshare
+    runtime: docker
+    plan: free
+    branch: main
+    # Deploy only after the CI checks on main have passed.
+    autoDeployTrigger: checksPass
+    healthCheckPath: /up
+    envVars:
+      - key: APP_SECRET
+        generateValue: true
+      - key: DB_CONNECTION
+        value: sqlite
+      - key: FAIRSHARE_DEMO
+        value: "true"
+      - key: OFFER_MINUTES
+        value: "2"
+      - key: TRUSTED_PROXIES
+        value: private_ranges

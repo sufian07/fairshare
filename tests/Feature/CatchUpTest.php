@@ -3,6 +3,8 @@
 use App\Assignment\Office;
 use App\Enums\OfferStatus;
 use App\Enums\RequestStatus;
+use App\Models\RepairRequest;
+use App\Models\Technician;
 
 it('closes overdue offers and picks up forgotten requests when every job was lost', function () {
     technician(['daily_limit' => 9]);
@@ -28,4 +30,11 @@ it('leaves new requests to their job', function () {
 
     $this->artisan('fairshare:catch-up')->expectsOutput('0 overdue, 0 forgotten');
     expect(waitingJobs())->toBe(['AssignRequest']);
+});
+
+it('fills the demo once, however often it starts', function () {
+    $this->seed();
+    $this->seed();
+
+    expect(Technician::query()->count())->toBe(8)->and(RepairRequest::query()->count())->toBe(5);
 });

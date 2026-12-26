@@ -10,3 +10,8 @@ bootstrap/cache/*.php
 docs
 *.md
 compose.yaml
+storage/demo
+tests
+render.yaml
+phpunit.xml
+phpstan.neon

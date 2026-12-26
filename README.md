@@ -88,6 +88,18 @@ docker compose run --rm app script/check.sh
 
 The [races](tests/Concurrency/RaceTest.php) start real PHP processes that wait behind one lock and are let go together. I also removed each lock on purpose, one at a time, and each time a race failed.
 
+GitHub also builds the production image and [uses it](script/smoke.php) as a visitor and as a program, on PostgreSQL and on SQLite, without extra privileges and with 512 MB of memory.
+
+## Run it for real
+
+```sh
+docker build --target prod -t fairshare .
+```
+
+One container runs the web server, the worker and the clock. It needs `APP_SECRET` (a long random value), `APP_URL`, `DB_CONNECTION=pgsql` with `DB_HOST`, `DB_DATABASE`, `DB_USERNAME` and `DB_PASSWORD`, and mail settings if messages should really go out. Behind a proxy, set `TRUSTED_PROXIES`.
+
+[render.yaml](render.yaml) starts a public demo on SQLite, which forgets everything when it restarts. SQLite lets one writer in at a time, so the demo shows how the board behaves. The proof that many workers stay fair is in the races, on PostgreSQL.
+
 ## Limits
 
 - Someone with a rare skill can still get more work than others.

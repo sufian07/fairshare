@@ -11,6 +11,9 @@ class DatabaseSeeder extends Seeder
 {
     public function run(Office $office): void
     {
+        if (Technician::query()->exists()) {
+            return; // already done, so a restart does not do it twice
+        }
         foreach ([
             ['Ada', 4, ['north' => ['plumbing', 'electrics']]],
             ['Bram', 3, ['north' => ['plumbing'], 'south' => ['plumbing']]],
